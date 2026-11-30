@@ -1,0 +1,46 @@
+# (rider_id, membership)
+riders = [
+    ("R1", "Member"),
+    ("R2", "Casual"),
+    ("R3", "Member"),
+    ("R4", "Casual"),
+    ("R5", "Member"),
+    ("R6", "Member"),
+    ("R7", "Casual")
+]
+
+# (station_id, name, zone)
+stations = [
+    ("S1", "Market", "Downtown"),
+    ("S2", "Library", "Downtown"),
+    ("S3", "Central Station", "Downtown"),
+    ("S4", "University Library", "Campus"),
+    ("S5", "Cafeteria", "Campus"),
+    ("S6", "West Park", "Old Town"),
+    ("S7", "Stadium", "Old Town"),
+    ("S8", "Pier", "Waterfront")
+]
+
+# (trip_id, rider_id, start_station, end_station,
+#  duration_minutes, distance_km)
+
+trips = [
+    ("T01", "R1", "S1", "S4", 12, 2.4),
+    ("T02", "R2", "S4", "S2", 38, 6.1),
+    ("T03", "R1", "S4", "S6", 32, 4.5),
+    ("T04", "R3", "S5", "S1",  8, 1.3),
+    ("T05", "R2", "S2", "S8", 46, 7.8),
+    ("T06", "R4", "S6", "S3", 20, 3.1),
+    ("T07", "R3", "S1", "S2", 18, 2.0),
+    ("T08", "R1", "S7", "S2", 41, 5.0),
+    ("T09", "R5", "S3", "S5", 27, 3.8),
+    ("T10", "R5", "S5", "S1", 35, 5.2),
+    ("T11", "R4", "S2", "S4", 11, 2.1),
+    ("T12", "R6", "S8", "S3", 30, 4.1),
+    ("T13", "R3", "S1", "S7", 51, 8.2),
+    ("T14", "R6", "S4", "S6", 24, 3.6),
+    ("T15", "R7", "S7", "S4", 16, 2.3),
+    ("T16", "R5", "S2", "S3",  9, 0.9),
+    ("T17", "R3", "S6", "S2", 22, 3.4),
+    ("T18", "R7", "S8", "S1", 39, 6.4)
+]
