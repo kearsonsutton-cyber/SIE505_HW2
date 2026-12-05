@@ -3,13 +3,6 @@ class Rider():
     def __init__(self, id, membership):
         self.id = id
         self.membership = membership
-        self.trips = []
-        self.long_trip_taken = False
-        self.fare = 0
-
-    # Classify if a rider has taken a trip
-    def assign_trip(self, trip):
-        self.trips.append(trip)
 
     def is_member(self):
         return True if self.membership == "Member" else False
@@ -34,6 +27,8 @@ class Station():
         self.zone = zone
 
 def main():
+    print('(SIE 505 HW 2) Program Runs')
+
     # (rider_id, membership)
     riders = [
         Rider("R1", "Member"),
@@ -80,55 +75,58 @@ def main():
         Station("S8", "Pier", "Waterfront")
     ]
 
-    # Empty list of fares not yet calculated
-    fares = []
+    riders_by_id = {r.id: r for r in riders}
+    stations_by_id = {s.id: s for s in stations}
 
-    print('(SIE 505 HW 2) Program Runs')
+    # P2.1 Filter Members with Long Trips
+    long_member_trips = [
+        t.rider_id
+        for t in trips
+        if riders_by_id[t.rider_id].is_member()
+        and t.is_long()
+    ]
+    # Trips => Long_trips : IsLong(T) ^ Member(T.Rider)
+    print('(Long Trip Members)', long_member_trips)
+    
+    # P2.2 Charge Function
+    # If rider is member, shave off 30 minutes. But if that leads to a negative value, then the lowest should be
+    # set to 0.
+    def charge(trip):
+
+        rider = riders_by_id[trip.rider_id]
+
+        if rider.is_member():
+            return round(max(trip.duration - 30, 0) * 0.10, 2)
+        return round(trip.duration * 0.20, 2)
+
+    charges = list(map(lambda t: (t.id, charge(t)), trips))
+    print("(Trip Charges)", charges)
+
 
     # Filter long trip takers. This can also be used for a list of riders.
-    long_trips = filter(lambda t: t in trips and t.is_long(), trips) 
-    for t in long_trips:
-        print(f'(Filter Long Trips) {t.id} with length {t.duration}')
-    
 
-    # Call assign charge function
-    for t in trips:
-        for r in riders:
-            if taken_by(t, r):
-                t.fare = charge(t, r)
-                # print(f'(Assigning the Fare){t.id} has a fare of {t.fare}')
+    def pair_by_end_location(trips, end_station):
+        return [
+            (t.rider_id, t.end_station)
+            for t in trips
+            if riders_by_id[t.rider_id].is_member()
+            and stations_by_id[t.end_station].zone == end_station
+            ]
 
+    # P2.3 Member trips going downtown
+    downtown_pairs = pair_by_end_location(trips, "Downtown")
+    # List comprehension that, for every trip, checks if the rider is a member and if the end station is
+    # downtown. If so, return a tuple of (rider_id, end_station)
+    print('(Downtown Pairs)', downtown_pairs)
 
-def assign_trips(_riders, _trips):
-    for _r in _riders:
-        for _t in _trips:
-            if taken_by(_t, _r):
-                _r.assign_trip(_t)
-
-def charge(_trip, _rider):
-    total_fare = 0
-    chargeable_time = _trip.duration
-    per_minute = 0.1 if _rider.is_member() else 0.2
-    # The fare is 0.1 cents if rider is a member, and 0.2 if rider isn't.
-
-    if _rider.is_member():
-        if _trip.is_long():
-            chargeable_time -= 30
-        else:
-            per_minute = 0
-            # Do not charge member if trip isn't over 30 minutes
-    total_fare += per_minute * _trip.duration
-    return round(total_fare, 2)
-
-def taken_by(_trip, _rider):
-    # Return true if _trip.rider_id == _rider.id
-    return True if _trip.rider_id == _rider.id else False
- 
-
-# Assigns one of three fare categories. 'Included', 'member surcharge' and 'casual fare'.
-#   Included = Rider is a member
-#   Member_Surcharge: Applied if rider's trip is longer than 30 minutes. 
-            
+    def get_members_from_start(trips, start):
+        return [t.rider_id
+        for t in trips
+        if riders_by_id[t.rider_id].is_member()
+        and stations_by_id[t.start_station].zone == start
+        and t.is_long()]
+    campus_members = get_members_from_start(trips, "Campus")
+    print ('(Campus Pairs)', campus_members)
              
 
 if __name__ == '__main__':
